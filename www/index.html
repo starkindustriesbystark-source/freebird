@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171329">
+<title>FREEBIRDS 2.0 | Women Safety</title>
+<style>
+:root{--bg:#141225;--panel:#211d36;--panel2:#2b2544;--line:#40385c;--pink:#f04468;--mint:#8ee6c2;--text:#fff;--muted:#bdb7d0;--gold:#f6cf77}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#46315e 0,#171329 48%,#11101d 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:17px 15px 40px}header{text-align:center;padding:12px 0 18px}
+.brand{font-size:29px;font-weight:900;letter-spacing:5px;margin:7px 0}.tag{color:var(--muted);font-size:10px;letter-spacing:2px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}.chip{font-size:11px;padding:7px 10px;border-radius:30px;border:1px solid var(--line);color:var(--mint);background:#211d36}
+select,.field,input{width:100%;border:1px solid #50476c;background:#171329;color:#fff;border-radius:10px;padding:12px;font-size:14px;outline:none}
+select{width:auto;padding:7px}.hero{background:linear-gradient(145deg,#2b2344,#1d1a30);border:1px solid var(--line);border-radius:24px;padding:20px 15px 17px;text-align:center}
+.sos-wrap{display:flex;justify-content:center;margin:15px 0}
+#sos{width:190px;height:190px;border-radius:50%;border:9px solid #61283f;background:linear-gradient(145deg,#ff6481,#d92250);color:white;font-size:30px;font-weight:900;letter-spacing:1px;box-shadow:0 0 0 9px #ffffff09,0 12px 45px #ed315255;cursor:pointer}
+#sos small{display:block;font-size:11px;letter-spacing:2px;margin-top:7px}
+.status{min-height:42px;color:#f0ebfa;font-size:13px;line-height:1.5}.btn{border:0;border-radius:11px;padding:12px 13px;background:#6650a0;color:white;font-size:13px;font-weight:750;cursor:pointer}.btn:active,#sos:active{transform:scale(.98)}.btn.red{background:#bd294d}.btn.dark{background:#3b3454}.btn.green{background:#247b63}.btn.gold{background:#8c6a26}.btn.full{width:100%;margin-top:10px}.btn:disabled{opacity:.45}
+#cancel{display:none;margin:8px auto 0;background:#fff;color:#c32148}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.tile{background:#211d36;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}.tile .emoji{font-size:22px}.tile b{display:block;font-size:13px;margin:5px 0}.tile small{color:var(--muted);font-size:11px;line-height:1.4}
+.card{background:linear-gradient(145deg,#28223f,#1e1a31);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+h2{font-size:13px;letter-spacing:1.1px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.row .btn{white-space:normal}
+label{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px}.contact{border:1px solid #4b4267;border-radius:12px;padding:10px;margin:8px 0;background:#19162a}.contact strong{font-size:13px}.contact small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.contact button{margin-top:7px}
+.info{color:var(--muted);font-size:11px;line-height:1.5;margin:9px 0 0}.good{color:var(--mint)}.warn{color:var(--gold)}.danger{color:#ff8096}.hide{display:none!important}
+#locText,#battery,#net,#walkStatus,#checkStatus,#recordStatus,#zoneStatus{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+footer{text-align:center;color:#77718c;font-size:10px;line-height:1.6;padding:18px 8px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+a{color:var(--mint)}.tiny{font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="chip">PERSONAL SAFETY COMPANION</div>
+ <div class="brand">FREEBIRDS</div>
+ <div class="tag">YOUR SAFETY. YOUR STRENGTH. · VERSION 2.0</div>
+ <div class="topline">
+  <span class="chip" id="net">● Checking network…</span>
+  <select id="language" aria-label="Language">
+   <option value="en">English</option><option value="ta">தமிழ்</option>
+  </select>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="chip">EMERGENCY CONTROL</div>
+ <div class="sos-wrap"><button id="sos">SOS<small>TAP FOR HELP</small></button></div>
+ <div class="status" id="status" role="status">Ready · Tap SOS or shake your phone 3 times</div>
+ <button class="btn" id="cancel">CANCEL SOS</button>
+ <div class="row" style="margin-top:12px">
+  <button class="btn red" id="siren">🔊 Start Siren</button>
+  <button class="btn dark" id="fakeCall">📞 Fake Call</button>
+ </div>
+</section>
+
+<div class="grid">
+ <div class="tile"><span class="emoji">📍</span><b>Live Location</b><small>Share current GPS while page stays open.</small></div>
+ <div class="tile"><span class="emoji">🫨</span><b>Shake SOS</b><small>3 shakes starts a 3-second countdown.</small></div>
+ <div class="tile"><span class="emoji">🛡️</span><b>Safe Walk</b><small>Watch your journey and check in.</small></div>
+ <div class="tile"><span class="emoji">🎙️</span><b>Evidence Tools</b><small>Optional audio recording and photo capture.</small></div>
+</div>
+
+<section class="card">
+ <h2>👥 TRUSTED EMERGENCY CONTACTS</h2>
+ <label for="cname">Contact name</label><input id="cname" placeholder="e.g. Amma">
+ <label for="cphone">Phone number with country code</label><input id="cphone" type="tel" placeholder="+91 98765 43210">
+ <button class="btn full" id="addContact">＋ ADD CONTACT</button>
+ <div id="contacts"></div>
+ <p class="info">Contacts are stored on this device in this browser. SOS opens your SMS app for you to review and send; it does not silently send messages.</p>
+</section>
+
+<section class="card">
+ <h2>📍 GPS LOCATION & LIVE SHARING</h2>
+ <div id="locText" class="muted">Location not requested yet.</div>
+ <div class="row">
+  <button class="btn" id="getLoc">GET LOCATION</button>
+  <button class="btn dark" id="shareLoc">SHARE LOCATION</button>
+ </div>
+ <div class="row">
+  <button class="btn green" id="startLive">START LIVE TRACK</button>
+  <button class="btn dark" id="stopLive">STOP TRACK</button>
+ </div>
+ <p class="info">Live tracking runs only while this page is active and the browser allows location access. It does not upload location to a server.</p>
+</section>
+
+<section class="card">
+ <h2>🫨 SHAKE & QUICK SOS</h2>
+ <button class="btn full" id="enableMotion">ENABLE SHAKE DETECTION</button>
+ <p class="info" id="motionStatus">Not enabled. Motion permission may require HTTPS and a user tap.</p>
+ <hr>
+ <h2>🔉 VOLUME BUTTON / VOICE ACTIVATION</h2>
+ <p class="muted">Mobile browsers do not provide a dependable way to listen for hardware volume-button presses in the background. Voice activation is browser-dependent and may stop when the screen locks.</p>
+ <div class="row">
+  <button class="btn dark" id="voiceStart">ENABLE VOICE</button>
+  <button class="btn dark" id="voiceStop">STOP VOICE</button>
+ </div>
+ <p class="info" id="voiceStatus">Voice activation off. If supported, say “help me” while this page is open.</p>
+</section>
+
+<section class="card">
+ <h2>🚶 SAFE WALK & SCHEDULED CHECK-IN</h2>
+ <label for="destination">Destination / journey note</label><input id="destination" placeholder="e.g. Home from college">
+ <div class="row">
+  <button class="btn green" id="walkStart">START SAFE WALK</button>
+  <button class="btn dark" id="walkStop">END WALK</button>
+ </div>
+ <p id="walkStatus" class="muted">Safe Walk is off.</p>
+ <hr>
+ <label for="checkMinutes">Check-in reminder (minutes)</label><input id="checkMinutes" type="number" min="1" max="240" value="15">
+ <div class="row">
+  <button class="btn" id="checkStart">SET REMINDER</button>
+  <button class="btn dark" id="checkStop">CANCEL</button>
+ </div>
+ <p id="checkStatus" class="muted">No check-in reminder set.</p>
+ <p class="info">Reminder works only while the page remains open; it is not a guaranteed background alarm.</p>
+</section>
+
+<section class="card">
+ <h2>📸 EMERGENCY EVIDENCE</h2>
+ <p class="muted">Use only where lawful and safe. Recording requires your permission.</p>
+ <button class="btn full" id="recordStart">START AUDIO RECORDING</button>
+ <div class="row">
+  <button class="btn dark" id="recordStop">STOP & SAVE AUDIO</button>
+  <button class="btn dark" id="photoBtn">TAKE / SELECT PHOTO</button>
+ </div>
+ <input id="photoInput" type="file" accept="image/*" capture="environment" class="hide">
+ <p id="recordStatus" class="muted">No recording active.</p>
+ <div id="evidenceLinks"></div>
+</section>
+
+<section class="card">
+ <h2>🧭 SAFE ZONE ALERT</h2>
+ <p class="muted">Set a radius around your current location. This page can warn you if your live location moves outside it while tracking is active.</p>
+ <label for="radius">Safe zone radius (metres)</label><input id="radius" type="number" min="50" max="50000" value="500">
+ <div class="row">
+  <button class="btn" id="setZone">SET ZONE HERE</button>
+  <button class="btn dark" id="clearZone">CLEAR ZONE</button>
+ </div>
+ <p id="zoneStatus" class="muted">No safe zone configured.</p>
+</section>
+
+<section class="card">
+ <h2>🔋 DEVICE & NETWORK STATUS</h2>
+ <p id="battery" class="muted">Battery information not available in this browser.</p>
+ <p class="info">When supported, battery warning is shown on screen only. This web page cannot reliably send an alert after the browser is closed.</p>
+ <p class="info">If the internet disconnects, this page shows offline status. SMS/cellular service may still work separately depending on your carrier and phone.</p>
+</section>
+
+<section class="card">
+ <h2>🇮🇳 EMERGENCY HELPLINE</h2>
+ <p class="muted">India emergency response number: <strong>112</strong>. Use only when you need emergency assistance.</p>
+ <a class="btn full" style="display:block;text-align:center;text-decoration:none" href="tel:112">CALL 112</a>
+</section>
+
+<section class="card">
+ <h2>🔐 PRIVACY & SAFETY NOTES</h2>
+ <p class="info">This prototype stores contacts and settings in local browser storage. Location, microphone, camera and motion are accessed only after your action and browser permission. No remote monitoring server is connected. Do not rely on this prototype as your only emergency plan; test it with trusted people before real use.</p>
+ <button class="btn dark full" id="clearData">CLEAR SAVED APP DATA</button>
+</section>
+
+<footer>FREEBIRDS 2.0 · BROWSER PROTOTYPE<br>Keep your trusted contacts informed. In immediate danger, seek local emergency help.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const t=(en,ta)=>$('language').value==='ta'?ta:en;
+let contacts=JSON.parse(localStorage.getItem('fb_contacts')||'[]');
+let currentLoc=null,watchId=null,walkWatch=null,zone=null,countdown=null,sirenCtx=null,sirenOsc=null;
+let motionEnabled=false,shakeCount=0,lastShake=0,recorder=null,recordChunks=[],voiceRec=null,checkTimer=null;
+let liveLastSms=0;
+
+function status(s){$('status').textContent=s}
+function saveContacts(){localStorage.setItem('fb_contacts',JSON.stringify(contacts));renderContacts()}
+function renderContacts(){
+ $('contacts').innerHTML='';
+ if(!contacts.length){$('contacts').innerHTML='<p class="info">No contacts added yet.</p>';return}
+ contacts.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='contact';
+  const name=document.createElement('strong');name.textContent=c.name;
+  const num=document.createElement('small');num.textContent=c.phone;
+  const b=document.createElement('button');b.className='btn dark';b.textContent='REMOVE';b.onclick=()=>{contacts.splice(i,1);saveContacts()};
+  d.append(name,num,b);$('contacts').append(d);
+ });
+}
+$('addContact').onclick=()=>{
+ const name=$('cname').value.trim()||'Trusted contact',phone=$('cphone').value.trim();
+ if(!phone){alert('Enter a phone number first.');return}
+ if(contacts.some(c=>c.phone===phone)){alert('This number is already saved.');return}
+ contacts.push({name,phone});saveContacts();$('cname').value='';$('cphone').value='';
+};
+renderContacts();
+
+function smsToContacts(message){
+ if(!contacts.length){alert('Please add at least one emergency contact.');return}
+ const c=contacts[0];
+ const uri='sms:'+encodeURIComponent(c.phone)+'?body='+encodeURIComponent(message);
+ status('Opening SMS app for '+c.name+'. Review the message and press Send.');
+ window.location.href=uri;
+}
+function emergencyMessage(){
+ const url=currentLoc?` Location: https://maps.google.com/?q=${currentLoc.lat},${currentLoc.lon}`:' Location is not available.';
+ return 'EMERGENCY! I need help. Please contact me immediately.'+url;
+}
+function startSOS(){
+ if(countdown)return;
+ if(!contacts.length){status('Add an emergency contact before using SOS.');alert('Please add an emergency contact first.');return}
+ let n=3;$('cancel').style.display='inline-block';status('SOS starts in 3 seconds. Tap CANCEL to stop.');
+ countdown=setInterval(()=>{
+  n--;if(n>0)status('SOS starts in '+n+' seconds. Tap CANCEL to stop.');
+  else{clearInterval(countdown);countdown=null;$('cancel').style.display='none';smsToContacts(emergencyMessage())}
+ },1000);
+}
+$('sos').onclick=startSOS;
+$('cancel').onclick=()=>{if(countdown)clearInterval(countdown);countdown=null;$('cancel').style.display='none';status('SOS cancelled.')};
+
+function updateLoc(p){
+ currentLoc={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy};
+ $('locText').innerHTML=`<span class="good">Location available</span><br>${currentLoc.lat.toFixed(6)}, ${currentLoc.lon.toFixed(6)}<br>Accuracy: ±${Math.round(currentLoc.accuracy)} m<br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=${currentLoc.lat},${currentLoc.lon}">Open in Google Maps</a>`;
+ if(zone){
+  const d=distance(zone.lat,zone.lon,currentLoc.lat,currentLoc.lon);
+  if(d>zone.radius){$('zoneStatus').innerHTML='<span class="danger">⚠ Outside your safe zone ('+Math.round(d)+' m away).</span>';if(walkWatch)status('Safe zone warning: you moved outside the selected radius.')}
+  else $('zoneStatus').textContent='Inside safe zone · '+Math.round(d)+' m from centre.';
+ }
+}
+function getLoc(){return new Promise((resolve,reject)=>{
+ if(!navigator.geolocation){reject(Error('Geolocation not supported.'));return}
+ navigator.geolocation.getCurrentPosition(p=>{updateLoc(p);resolve(currentLoc)},e=>reject(Error(e.message)),{enableHighAccuracy:true,timeout:15000,maximumAge:5000});
+})}
+$('getLoc').onclick=async()=>{ $('locText').textContent='Getting GPS location…';try{await getLoc();status('GPS location updated.')}catch(e){$('locText').textContent='Location error: '+e.message}};
+$('shareLoc').onclick=async()=>{try{if(!currentLoc)await getLoc();let url=`https://maps.google.com/?q=${currentLoc.lat},${currentLoc.lon}`;if(navigator.share)await navigator.share({title:'My location',text:'My location: '+url,url});else{await navigator.clipboard.writeText(url);alert('Map link copied.')}}catch(e){status('Could not share location: '+e.message)}};
+$('startLive').onclick=()=>{
+ if(!navigator.geolocation){status('GPS not supported.');return}
+ if(watchId!==null)return;
+ watchId=navigator.geolocation.watchPosition(updateLoc,e=>status('Live GPS error: '+e.message),{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+ status('Live location tracking started while this page is open.');
+};
+$('stopLive').onclick=()=>{if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;status('Live location tracking stopped.')};
+
+$('enableMotion').onclick=async()=>{
+ try{
+  if(!('DeviceMotionEvent'in window))throw Error('Motion sensor unavailable in this browser.');
+  if(typeof DeviceMotionEvent.requestPermission==='function'){let r=await DeviceMotionEvent.requestPermission();if(r!=='granted')throw Error('Motion permission denied.')}
+  motionEnabled=true;$('motionStatus').textContent='Enabled. Keep this page open; 3 strong shakes trigger SOS.';
+ }catch(e){$('motionStatus').textContent=e.message+' Use HTTPS/Chrome and try again.'}
+};
+window.addEventListener('devicemotion',e=>{
+ if(!motionEnabled||document.hidden)return;const a=e.accelerationIncludingGravity;if(!a)return;
+ const m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2),now=Date.now();
+ if(m>23&&now-lastShake>500){lastShake=now;shakeCount++;$('motionStatus').textContent='Shake '+shakeCount+'/3 detected';if(shakeCount>=3){shakeCount=0;startSOS()}}
+ if(now-lastShake>2000)shakeCount=0;
+});
+
+function distance(a,b,c,d){const R=6371000,rad=x=>x*Math.PI/180;let x=rad(c-a),y=rad(d-b);let q=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+$('setZone').onclick=async()=>{try{if(!currentLoc)await getLoc();let r=Math.max(50,Math.min(50000,Number($('radius').value)||500));zone={lat:currentLoc.lat,lon:currentLoc.lon,radius:r};$('zoneStatus').textContent='Safe zone set · '+r+' metres radius around current location.'}catch(e){$('zoneStatus').textContent='Cannot set zone: '+e.message}};
+$('clearZone').onclick=()=>{zone=null;$('zoneStatus').textContent='Safe zone cleared.'};
+
+$('walkStart').onclick=async()=>{
+ try{
+  if(!currentLoc)await getLoc();
+  $('walkStatus').textContent='Safe Walk active: '+($('destination').value.trim()||'Destination not specified');
+  if(walkWatch!==null)navigator.geolocation.clearWatch(walkWatch);
+  walkWatch=navigator.geolocation.watchPosition(p=>{updateLoc(p);$('walkStatus').textContent='Safe Walk active · Last GPS update '+new Date().toLocaleTimeString()},e=>$('walkStatus').textContent='GPS update failed: '+e.message,{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+ }catch(e){$('walkStatus').textContent='Could not start Safe Walk: '+e.message}
+};
+$('walkStop').onclick=()=>{if(walkWatch!==null)navigator.geolocation.clearWatch(walkWatch);walkWatch=null;$('walkStatus').textContent='Safe Walk ended.'};
+
+$('checkStart').onclick=()=>{
+ if(checkTimer)clearTimeout(checkTimer);let mins=Math.max(1,Math.min(240,Number($('checkMinutes').value)||15));
+ $('checkStatus').textContent='Reminder set for '+mins+' minute(s). Keep page open.';
+ checkTimer=setTimeout(()=>{checkTimer=null;$('checkStatus').textContent='CHECK IN NOW: Are you safe?';if(navigator.vibrate)navigator.vibrate([300,150,300]);if(confirm('FREEBIRDS CHECK-IN: Are you safe? Press OK if safe.')){$('checkStatus').textContent='You confirmed you are safe.'}else{status('Check-in not confirmed. You may want to contact a trusted person.');if(contacts.length&&confirm('Open an SMS to your first trusted contact?'))smsToContacts('FREEBIRDS check-in: I have not confirmed I am safe. Please contact me.')}},mins*60000);
+};
+$('checkStop').onclick=()=>{if(checkTimer)clearTimeout(checkTimer);checkTimer=null;$('checkStatus').textContent='Reminder cancelled.'};
+
+$('siren').onclick=()=>{
+ if(sirenCtx){try{sirenOsc.stop()}catch(e){}sirenCtx.close();sirenCtx=null;sirenOsc=null;$('siren').textContent='🔊 Start Siren';return}
+ try{
+  sirenCtx=new (window.AudioContext||window.webkitAudioContext)();sirenOsc=sirenCtx.createOscillator();let gain=sirenCtx.createGain();sirenOsc.type='sawtooth';sirenOsc.frequency.value=780;gain.gain.value=.12;sirenOsc.connect(gain);gain.connect(sirenCtx.destination);sirenOsc.start();
+  let high=true;const pulse=setInterval(()=>{if(!sirenCtx){clearInterval(pulse);return}sirenOsc.frequency.setTargetAtTime(high?1050:650,sirenCtx.currentTime,.05);high=!high},450);
+  $('siren').textContent='⏹ Stop Siren';
+ }catch(e){alert('Audio playback is not supported.')}
+};
+$('fakeCall').onclick=()=>{
+ if(!confirm('Show a simulated incoming call screen? This does not place a real call.'))return;
+ const overlay=document.createElement('div');overlay.style='position:fixed;inset:0;background:#10101c;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px';
+ overlay.innerHTML='<div style="font-size:60px">📞</div><h1>Incoming call</h1><p style="color:#aaa">Unknown caller · Simulated call</p><button id="decline" style="padding:16px 25px;border:0;border-radius:30px;background:#df3155;color:white;fo
